@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty family cannot carry probability weights with total one. Dimension one and copy count one lie in the stated domain.",
+      "clause": "minimum-design-size",
+      "conclusion": "The design range in the target uses exactly kvNprime d k, matching the smallest attainable size defined by the paper.",
+      "definitions": "kvDesignExists quantifies a density-state family and real design weights. kvNprime takes the natural-number infimum of these feasible sizes.",
+      "dependencies": "The size calculation uses the exact weighted-design predicate and natural-number infimum in the frozen target.",
+      "hypotheses": "Definition 6 supplies the feasibility predicate, and the paragraph before Eq. (16) applies to each positive dimension and copy count.",
+      "nonvacuity": "The existence assertion before Eq. (16) gives a nonempty set of sizes and the well-ordering of the naturals makes its infimum an attained minimum.",
+      "quantifiers": "The target starts with every positive natural dimension and copy count and uses the least feasible size for each pair.",
+      "scope_and_credit": "The minimum is the paper’s N-prime. Equation (16) supplies an associated lower bound, and the target uses the definition of the minimum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Definition 6 permits weight zero. At a minimum size, deleting a zero-weight label would preserve the moment and total weight, contradicting minimality.",
+      "clause": "design-weights-and-purity",
+      "conclusion": "Lean’s weight and purity conjunctions express the probability and positive-weight purity conditions accompanying Definition 6.",
+      "definitions": "The density-state subtype has a trace-one condition. The pure-state existential gives a vector outer product, whose trace is the squared norm of that vector.",
+      "dependencies": "Purity uses a complex outer product and the density trace constraint. The weight conditions use a finite sum over the design labels.",
+      "hypotheses": "The weights are nonnegative and sum to one. A strictly positive weight requires the corresponding density state to be pure.",
+      "nonvacuity": "The probability condition forces a positive entry, and the source guarantees an admissible weighted design at the attained minimum.",
+      "quantifiers": "A real weight is specified for each label, and the purity implication is checked at every individually positive weight.",
+      "scope_and_credit": "Definition 6 belongs to the paper. These weights determine the design moment, and the discrimination objective separately uses uniform label priors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive dimension a tensor power of a basis vector is symmetric, so the projector trace is positive. For one copy, the projector is the identity.",
+      "clause": "symmetric-moment",
+      "conclusion": "The weighted tensor moment equals the projector divided by its trace, as in Eqs. (14)–(15). Lean expresses division as inverse scalar multiplication.",
+      "definitions": "kvTensorPow multiplies matrix entries over the copy positions, while kvPiSym averages the corresponding tensor-factor permutation operators.",
+      "dependencies": "Equation (8) supplies the permutation average and Eqs. (14)–(15) identify the averaged Haar moment with the trace-normalized projector.",
+      "hypotheses": "The design uses the same complex dimension and copy count for each tensor power and for the symmetric projector.",
+      "nonvacuity": "The normalized projector is well defined on the positive domain. The paper gives finite designs realizing it before Eq. (16).",
+      "quantifiers": "The moment sums over all design labels. The projector averages over every permutation of the copy indices.",
+      "scope_and_credit": "This is the complex state-design condition in §3.3. The paper defines the corresponding real-design setting separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one gives the unique scalar density matrix at the appended label. Family indices still distinguish the preparation labels.",
+      "clause": "append-maximally-mixed",
+      "conclusion": "The operation creates exactly one additional label carrying the maximally mixed state specified in §11.2.",
+      "definitions": "Fin.lastCases retains the existing density matrices and assigns the new last label the identity matrix scaled by the inverse of the dimension.",
+      "dependencies": "The construction uses matrix identity, real scalar multiplication and the final-index case distinction for a finite family.",
+      "hypotheses": "The dimension is positive, so the reciprocal exists in the usual real sense and the resulting positive semidefinite matrix has trace one.",
+      "nonvacuity": "A minimum-size design exists by the paper’s assertion before Eq. (16), and the identity divided by the positive dimension supplies the extra state.",
+      "quantifiers": "The appending operation applies to each admissible minimal design for every positive dimension and copy count.",
+      "scope_and_credit": "The paper proposes this construction and reports qubit numerical evidence in §11.2 and Q4. The later formal refutation belongs to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pure and mixed matrices are both allowed. Definition 1’s uniform preparation labels give the finite-family interpretation used at dimension one.",
+      "clause": "unrestricted-competing-states",
+      "conclusion": "The competitor is evaluated with the same copy count, number of labels and uniform-prior objective as the padded design.",
+      "definitions": "kvDensityState is the subtype of complex matrices nonnegative in the positive-semidefinite order and having trace one.",
+      "dependencies": "The competitor type relies on matrix order and trace and uses the same finite indexing as the augmented design.",
+      "hypotheses": "Each competitor label carries a density matrix in the same dimension. The competitor carries no design or purity condition.",
+      "nonvacuity": "For any positive dimension, the maximally mixed density matrix gives a valid constant competitor family of the required size.",
+      "quantifiers": "The final universal quantifier ranges over every family indexed by the minimum design size plus one.",
+      "scope_and_credit": "Definition 2 takes the maximum over all quantum-state families, matching the mixed-state scope of the question in §12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count is positive for both compared families. When the copy count is one, the same expression gives the usual single-copy joint-measurement definition.",
+      "clause": "uniform-joint-discriminability",
+      "conclusion": "The finite-dimensional POVM set is closed and bounded because each effect lies between zero and identity. The continuous real success functional therefore attains its supremum, as required by Eq. (2).",
+      "definitions": "kvIsPOVM requires positive semidefinite effects summing to the identity. kvDiscr takes the real part of the trace expression with a factor of one over the label count.",
+      "dependencies": "Equation (2) uses the same tensor powers and traces. Real parts preserve the trace values because the product of two Hermitian matrices has real trace.",
+      "hypotheses": "Both input families consist of trace-one positive semidefinite states with positive label counts. Each measurement acts on the full tensor space.",
+      "nonvacuity": "Identity at one outcome and zero at the others yields a feasible POVM, and the success values are probabilities in the closed unit interval.",
+      "quantifiers": "For each input family the optimum ranges over one joint POVM effect per label, with every effect acting on all copies together.",
+      "scope_and_credit": "Definition 1 and Figure 1 specify uniform preparation and joint measurements. The design weights are used in the moment condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted by maximality. The single-copy and one-dimensional endpoints remain covered by the positive domain.",
+      "clause": "universal-optimality-direction",
+      "conclusion": "The inequality puts competitor success on the left and construction success on the right, expressing the proposed optimality. The later result has the negation of the universal claim.",
+      "definitions": "The two sides evaluate the same uniform-prior objective on the competitor and the corresponding design with one extra maximally mixed state.",
+      "dependencies": "The argument compares the optima over two separate POVM choices. The fixed upstream claim has the same quantifier order and comparison direction.",
+      "hypotheses": "A design must satisfy Definition 6 at the exact minimum, while a competitor has the same number of prepared labels as the augmented design.",
+      "nonvacuity": "Design existence gives an actual minimal design, and the fixed upstream source explicitly uses a six-state design when the dimension is two and the copy count is three.",
+      "quantifiers": "The frozen target universally quantifies the positive dimension, positive copy count, each design and its witness weights, and every competitor family.",
+      "scope_and_credit": "Section 12 Q4 is the original question and §11.2 fixes the one-extra-label regime. Issue #15935 documents the universal reading, and TrureTuring supplies the later refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "14bdb863f492bc70b6f076d1705d0512a3e1f01c254dae04ff9844de6fb93a72",
+  "repository": "lean4human/L4H-20261210-062402-1B52-MulticopyDesignPlusMaximallyMixedOptimality",
+  "reviewer_operation": "site-review-1NhWS0kVAAas6Sqlvs0isZANBdmgfxKa2f4tQWctOJs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions account for positive dimension and copy count, the least attainable design size, probability weights and positive-weight purity, the normalized symmetric moment, the appended maximally mixed state, every equally sized density-matrix competitor, and the direction of the uniform joint discrimination comparison. The source is arXiv:2604.26927v3 §12 Q4 with the construction in §11.2 and the definitions in §2 and §3. The source audit follows the universal reading documented in issue #15935. The final sentences of Q4 describe a possible application when a design is unavailable, outside the specified one-extra-label regime.",
+  "source_digest": "64c9ad292af07120a483f3d80daccaedd2a029bf3436dd69008e63bb97bf2ec6",
+  "target_id": "proposition"
+}
