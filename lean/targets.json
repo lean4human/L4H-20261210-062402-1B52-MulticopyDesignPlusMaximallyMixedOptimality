@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062402-1B52-MulticopyDesignPlusMaximallyMixedOptimality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d,k\\ge 1$ be integers, and let $N'(d,k)$ be the smallest size of a weighted quantum state $k$-design on $\\mathbb C^d$. Does the following hold for every $d$ and $k$?\n\nFor every weighted state $k$-design $(\\rho_i,p_i)_{i=1}^{N'(d,k)}$ of this smallest size, append the maximally mixed state $I_d/d$ to the family $(\\rho_i)_{i=1}^{N'(d,k)}$. Is the resulting family at least as $k$-copy discriminable as every family of $N'(d,k)+1$ density matrices on $\\mathbb C^d$, allowing arbitrary mixed states in the competing family?\n\nHere the $k$-copy discriminability of a family $\\tau=(\\tau_i)_{i=1}^{N}$ is\n$$\n\\operatorname{Discr}_k(\\tau)=\n\\max_{\\substack{M_i\\succeq 0\\\\ \\sum_{i=1}^{N} M_i=I_{d^k}}}\n\\frac{1}{N}\\sum_{i=1}^{N}\\operatorname{Tr}(\\tau_i^{\\otimes k}M_i),\n$$\nwhere the $M_i$ act jointly on $(\\mathbb C^d)^{\\otimes k}$.",
+          "title": "Does adding the maximally mixed state to a minimal state design maximize multicopy discriminability?",
+          "value": "At one label above the minimum size of a design, this question tests whether the optimal construction for pure states can be extended to the mixed-state problem by appending a single maximally mixed state."
+        },
+        "zh": {
+          "statement": "设 $d,k\\ge 1$ 为整数，$N'(d,k)$ 是 $\\mathbb C^d$ 上加权量子态 $k$-设计所需的最少态数。下述命题对每个 $d$ 和 $k$ 都成立吗？\n\n任取达到这个最小规模的加权态 $k$-设计 $(\\rho_i,p_i)_{i=1}^{N'(d,k)}$，在态族 $(\\rho_i)_{i=1}^{N'(d,k)}$ 中加入最大混合态 $I_d/d$。所得态族的 $k$ 副本可区分度，是否至少与 $\\mathbb C^d$ 上任意包含 $N'(d,k)+1$ 个密度矩阵的态族一样大？作为比较的态族允许含任意混合态。\n\n这里，态族 $\\tau=(\\tau_i)_{i=1}^{N}$ 的 $k$ 副本可区分度为\n$$\n\\operatorname{Discr}_k(\\tau)=\n\\max_{\\substack{M_i\\succeq 0\\\\ \\sum_{i=1}^{N} M_i=I_{d^k}}}\n\\frac{1}{N}\\sum_{i=1}^{N}\\operatorname{Tr}(\\tau_i^{\\otimes k}M_i),\n$$\n其中 $M_i$ 是作用于 $(\\mathbb C^d)^{\\otimes k}$ 的联合测量算子。",
+          "title": "给最小量子态设计添加最大混合态，能否达到最大的多副本可区分度？",
+          "value": "当标签数恰好比设计的最小规模多一个时，这个问题检验纯态情形下的最优构造能否通过加入一个最大混合态，推广到允许混合态的区分问题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Maria Kvashchuk",
+          "Polina Chernyshova",
+          "Lucas E. A. Porto",
+          "Ties-A. Ohst",
+          "Lucas B. Vieira",
+          "Marco Túlio Quintino"
+        ],
+        "locator": "arXiv:2604.26927v3, §12, Question 4, pp. 21–22, starting “For mixed states and N large enough to exactly contain a state k-design and only one more state”. Construction in §11.2, p. 21. Discriminability in §2, Definition 1 and Eq. (2), p. 3. Design and minimum size in §3.3, Definition 6 and the paragraph preceding Eq. (16), pp. 4–5.",
+        "path": "README.md",
+        "prior_credit": "Kvashchuk et al. propose the construction and report numerical evidence for qubits. TrureTuring’s fixed declaration KvashchukMulticopyDesignRefutation.result refutes the universal statement at d=2, k=3 and N'(2,3)=6. It bounds the success of every padded minimal design by 9/14 and certifies a competing seven-state ensemble with success at least 1957/3024.",
+        "revision": "e4fd6b05d2bf425bd137670431e3d8c9a0dbceae",
+        "sha256": "64c9ad292af07120a483f3d80daccaedd2a029bf3436dd69008e63bb97bf2ec6"
+      },
+      "state": "preparing",
+      "target_digest": "47452109aa7c699025a167a21fe4d769d9bb45e3c9351700695a18c46a703ff0"
+    }
+  }
 }
